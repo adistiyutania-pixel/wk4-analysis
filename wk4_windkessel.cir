@@ -1,0 +1,21 @@
+* Four-Element Windkessel (WK4p) SPICE Netlist
+* Topology from Hafid & Abdullah (2023) Fig. 1 [6]
+* Z_in(jw) = (Rc || jwL) + (Rp || 1/(jwC))
+*
+* Input current source I_in = 1 A AC -> Node voltage V(in) directly equals Z_in(jw) in Ohms!
+
+I_in 0 in AC 1 0
+Rc   in mid 0.67
+L1   in mid 37m
+Rp   mid 0 0.29
+C1   mid 0 19m
+
+* Compliance sweep values (replace C1 value to simulate arterial stiffness):
+* Healthy / Young baseline : 19m  (0.019 F)
+* Mild stiffness           : 14m  (0.014 F)
+* Middle-aged / Older      : 10m  (0.010 F)
+* Severe stiffness         : 6m   (0.006 F)
+
+.AC DEC 100 0.1 100
+.PROBE V(in) VP(in)
+.END
